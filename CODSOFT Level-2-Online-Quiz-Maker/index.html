@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>QuizCraft | Online Quiz Maker</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="#home" class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+      Quiz<b>Craft</b>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#quizzes">Explore</a>
+      <a href="#create">Create Quiz</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Change Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="login-btn" id="loginBtn">Log in</button>
+      <button class="primary-btn small-btn" id="signupBtn">Get Started</button>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <div class="tag">
+          <i class="fa-solid fa-sparkles"></i>
+          Learn smarter. Play better.
+        </div>
+
+        <h1>
+          Turn curiosity into
+          <span>confidence.</span>
+        </h1>
+
+        <p>
+          Create engaging quizzes, challenge your friends, track your score,
+          and make learning feel exciting every day.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="primary-btn" id="startQuizBtn">
+            Explore Quizzes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <button class="secondary-btn" id="createQuizBtn">
+            <i class="fa-solid fa-plus"></i> Create a Quiz
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>10K+</strong>
+            <span>Active learners</span>
+          </div>
+          <div>
+            <strong>500+</strong>
+            <span>Quizzes created</span>
+          </div>
+          <div>
+            <strong>4.9/5</strong>
+            <span>Community rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-card card-top">
+          <span class="mini-icon"><i class="fa-solid fa-brain"></i></span>
+          <div>
+            <strong>Daily Challenge</strong>
+            <small>Ready to play?</small>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+
+        <div class="quiz-preview">
+          <div class="preview-top">
+            <span class="live-dot"></span>
+            <span>LIVE QUIZ</span>
+            <span class="timer"><i class="fa-regular fa-clock"></i> 02:14</span>
+          </div>
+
+          <div class="preview-progress"><span></span></div>
+
+          <p class="question-count">Question 03 of 10</p>
+          <h3>Which planet is known as the Red Planet?</h3>
+
+          <div class="preview-options">
+            <button>Mars <span><i class="fa-solid fa-check"></i></span></button>
+            <button>Venus</button>
+            <button>Jupiter</button>
+            <button>Mercury</button>
+          </div>
+
+          <div class="preview-bottom">
+            <div class="players">
+              <span>AS</span>
+              <span>RK</span>
+              <span>+</span>
+            </div>
+            <button>Next <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="floating-card card-bottom">
+          <div class="score-circle">92%</div>
+          <div>
+            <strong>Great job!</strong>
+            <small>You're in the top 8%</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted -->
+    <section class="trusted section">
+      <p>MADE FOR CURIOUS MINDS</p>
+      <div class="trusted-items">
+        <span><i class="fa-solid fa-graduation-cap"></i> Students</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> Teachers</span>
+        <span><i class="fa-solid fa-users"></i> Communities</span>
+        <span><i class="fa-solid fa-briefcase"></i> Teams</span>
+      </div>
+    </section>
+
+    <!-- Quiz Listing -->
+    <section class="explore section" id="quizzes">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE QUIZZES</span>
+          <h2>Pick a topic. Test your spark.</h2>
+        </div>
+
+        <button class="text-btn" id="viewAllBtn">
+          View all quizzes <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="search-area">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="quizSearch" placeholder="Search quizzes by title or category...">
+      </div>
+
+      <div class="quiz-grid" id="quizGrid">
+        <!-- JavaScript se quiz cards aayenge -->
+      </div>
+    </section>
+
+    <!-- Create Quiz -->
+    <section class="create-cta section" id="create">
+      <div class="cta-content">
+        <span class="eyebrow">CREATE YOUR OWN</span>
+        <h2>Got knowledge worth sharing?</h2>
+        <p>
+          Build a quiz in minutes and share it with friends, classmates
+          or your community.
+        </p>
+
+        <button class="primary-btn" id="openCreateForm">
+          Create Your Quiz <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="cta-visual">
+        <div class="create-window">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div class="fake-input">What is your question?</div>
+          <div class="fake-option"><i class="fa-solid fa-circle"></i> Option A</div>
+          <div class="fake-option active-option"><i class="fa-solid fa-circle-check"></i> Correct answer</div>
+          <div class="fake-option"><i class="fa-solid fa-circle"></i> Option C</div>
+          <div class="fake-option"><i class="fa-solid fa-circle"></i> Option D</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard section" id="leaderboard">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THIS WEEK</span>
+          <h2>Top quiz champions</h2>
+        </div>
+
+        <span class="rank-note">
+          <i class="fa-solid fa-trophy"></i> Updated live
+        </span>
+      </div>
+
+      <div class="leaderboard-list">
+        <div class="leader-row first">
+          <span class="rank">1</span>
+          <span class="avatar gold-avatar">AR</span>
+          <div class="leader-name">
+            <strong>Arjun Rao</strong>
+            <small>42 quizzes completed</small>
+          </div>
+          <span class="points">2,840 pts</span>
+          <i class="fa-solid fa-crown crown"></i>
+        </div>
+
+        <div class="leader-row">
+          <span class="rank">2</span>
+          <span class="avatar silver-avatar">PS</span>
+          <div class="leader-name">
+            <strong>Priya Sharma</strong>
+            <small>39 quizzes completed</small>
+          </div>
+          <span class="points">2,620 pts</span>
+        </div>
+
+        <div class="leader-row">
+          <span class="rank">3</span>
+          <span class="avatar bronze-avatar">RK</span>
+          <div class="leader-name">
+            <strong>Rohan Kumar</strong>
+            <small>35 quizzes completed</small>
+          </div>
+          <span class="points">2,410 pts</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login / Signup Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <button class="close-modal">&times;</button>
+
+      <span class="modal-icon"><i class="fa-solid fa-user"></i></span>
+      <h2 id="authTitle">Welcome back!</h2>
+      <p id="authText">Log in to continue your learning journey.</p>
+
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+        <button type="submit" class="primary-btn full-btn" id="authSubmitBtn">
+          Log in
+        </button>
+      </form>
+
+      <p class="modal-switch">
+        New here?
+        <button id="switchToSignup">Create an account</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Create Quiz Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-box create-modal-box">
+      <button class="close-modal">&times;</button>
+
+      <span class="modal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <h2>Create a new quiz</h2>
+      <p>Add your quiz details and one MCQ question.</p>
+
+      <form id="quizForm">
+        <label>Quiz Title</label>
+        <input type="text" id="quizTitle" placeholder="Example: JavaScript Basics" required>
+
+        <label>Category</label>
+        <select id="quizCategory" required>
+          <option value="">Select category</option>
+          <option value="Technology">Technology</option>
+          <option value="Science">Science</option>
+          <option value="History">History</option>
+          <option value="General Knowledge">General Knowledge</option>
+          <option value="Sports">Sports</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Question</label>
+        <textarea id="quizQuestion" placeholder="Write your question here..." required></textarea>
+
+        <label>Option A</label>
+        <input type="text" id="optionA" placeholder="First option" required>
+
+        <label>Option B</label>
+        <input type="text" id="optionB" placeholder="Second option" required>
+
+        <label>Option C</label>
+        <input type="text" id="optionC" placeholder="Third option" required>
+
+        <label>Option D</label>
+        <input type="text" id="optionD" placeholder="Fourth option" required>
+
+        <label>Correct Answer</label>
+        <select id="correctAnswer" required>
+          <option value="">Choose correct option</option>
+          <option value="0">Option A</option>
+          <option value="1">Option B</option>
+          <option value="2">Option C</option>
+          <option value="3">Option D</option>
+        </select>
+
+        <button type="submit" class="primary-btn full-btn">
+          Save Quiz <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Play Quiz Modal -->
+  <div class="modal" id="playQuizModal">
+    <div class="modal-box play-quiz-box">
+      <button class="close-modal">&times;</button>
+
+      <div class="quiz-play-header">
+        <div>
+          <span class="eyebrow">QUIZ IN PROGRESS</span>
+          <h2 id="playQuizTitle">Quiz Title</h2>
+        </div>
+
+        <div class="quiz-timer" id="quizTimer">
+          <i class="fa-regular fa-clock"></i> 01:00
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <span id="quizProgress"></span>
+      </div>
+
+      <p class="play-question-count" id="playQuestionCount">Question 1 of 1</p>
+      <h3 class="play-question" id="playQuestion">Question will appear here.</h3>
+
+      <div class="real-quiz-options" id="realQuizOptions"></div>
+
+      <button class="primary-btn full-btn" id="nextQuestionBtn" disabled>
+        Next Question <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="modal" id="resultModal">
+    <div class="modal-box result-box">
+      <button class="close-modal">&times;</button>
+
+      <div class="result-trophy">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+
+      <span class="eyebrow">QUIZ COMPLETED</span>
+      <h2>Well played!</h2>
+      <p id="resultText">Your result will appear here.</p>
+
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-details" id="resultDetails"></div>
+
+      <button class="primary-btn full-btn" id="playAgainBtn">
+        <i class="fa-solid fa-rotate-right"></i> Play Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Action completed successfully!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#home" class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+      Quiz<b>Craft</b>
+    </a>
+
+    <p>© 2026 QuizCraft • Built by Subhajit Pradhan</p>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#quizzes">Explore</a>
+      <a href="#create">Create</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
